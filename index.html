@@ -1,0 +1,33 @@
+<!doctype html><html lang="nb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>FinanceDaddy · Porteføljer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:#11243a;font:15px/1.55 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:24px 16px 48px}
+header,.grid,.returns,nav{display:flex;justify-content:space-between;align-items:center;gap:12px}header{font-weight:800;font-size:21px;letter-spacing:-1px;border-bottom:1px solid #d9dfe6;padding-bottom:18px}
+mark{background:#d1f5eb;color:#086454;border-radius:20px;padding:5px 12px;font:600 12px system-ui;letter-spacing:0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.04em}h1{font-size:clamp(30px,5vw,46px);margin:26px 0 6px}h2{font-size:clamp(22px,5vw,42px);margin:18px 0 4px}h3{font-size:21px;margin:0}
+p,small{color:#536579}p{margin:8px 0 0}article,.box{border:1px solid #e1e6eb;border-radius:18px;padding:22px;background:white;margin-top:16px;min-width:0}article{flex:1;color:#56677a}strong{color:#007662}article+article strong{color:#275bd5}article b,h2,dd{color:#11243a}dl{display:grid;grid-template-columns:auto auto;gap:5px;margin:16px 0 0;border-top:1px solid #e8ecf0;padding-top:12px;font-size:14px}dd{text-align:right;margin:0;font-variant-numeric:tabular-nums}
+.dark{background:#101c30;color:white;border:none}.dark p,.dark small{color:#bdcde1}nav{justify-content:start;margin:15px 0;gap:5px}button{background:#20334c;border:0;color:#d8e5f7;border-radius:20px;padding:8px 14px;cursor:pointer}button[aria-pressed=true]{background:#52e2bc;color:#10243a}
+section:not(:first-of-type){display:none}.empty{text-align:center;padding:34px 0;border-block:1px solid #32435a}svg{width:100%}.returns b{flex:1;text-align:center} .scroll{overflow-x:auto}table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:10px 9px 10px 0;border-bottom:1px solid #e8ecf0}th{font-weight:500;color:#536579}footer{margin-top:22px;color:#536579;font-size:13px}
+@media(max-width:540px){main{padding:18px 10px}article,.box{padding:13px;border-radius:13px}.grid{gap:6px}article{font-size:12px}dl{font-size:11px;grid-template-columns:1fr 1fr;gap:6px 2px}dd{white-space:nowrap}body{font-size:13px}button{font-size:12px;padding:7px 10px}.returns{font-size:11px;gap:1px}td,th{font-size:12px}}
+</style>
+<main><header>FinanceDaddy <mark>Papirhandel</mark></header>
+<h1>Porteføljene</h1><small>Ingen bokførte dager ennå · Alle beløp i NOK</small>
+<div class="grid"><article><strong>● &nbsp;FD-2</strong><h2>10 000 <small>kr</small></h2>
+        <b>+0,00 %</b> fra start
+        <dl><dt>Siste dag</dt><dd>–</dd><dt>Største fall</dt><dd>0,0 %</dd>
+        <dt>Kurtasje</dt><dd>0,00 kr</dd><dt>Kontanter</dt><dd>10 000 kr</dd></dl></article><article><strong>● &nbsp;FD-1</strong><h2>5 000 <small>kr</small></h2>
+        <b>+0,00 %</b> fra start
+        <dl><dt>Siste dag</dt><dd>–</dd><dt>Største fall</dt><dd>0,0 %</dd>
+        <dt>Kurtasje</dt><dd>0,00 kr</dd><dt>Kontanter</dt><dd>5 000 kr</dd></dl></article></div>
+<div class="box dark"><h3>Utvikling mot markedet</h3>
+<nav><button aria-pressed="true">Fra start</button><button>1 uke</button><button>30 dager</button><button>90 dager</button></nav>
+<section class="empty">Venter på to felles kursdatoer<br><small>FD-2 &nbsp; · &nbsp; FD-1 &nbsp; · &nbsp; KLP N &nbsp; · &nbsp; OSEBX</small></section><section class="empty">Venter på to felles kursdatoer<br><small>FD-2 &nbsp; · &nbsp; FD-1 &nbsp; · &nbsp; KLP N &nbsp; · &nbsp; OSEBX</small></section><section class="empty">Venter på to felles kursdatoer<br><small>FD-2 &nbsp; · &nbsp; FD-1 &nbsp; · &nbsp; KLP N &nbsp; · &nbsp; OSEBX</small></section><section class="empty">Venter på to felles kursdatoer<br><small>FD-2 &nbsp; · &nbsp; FD-1 &nbsp; · &nbsp; KLP N &nbsp; · &nbsp; OSEBX</small></section>
+<p><small>KLP AksjeVerden Indeks N og Oslo Børs (OSEBX) kan ligge etter. Grafen sammenligner avkastning fra første felles kursdato i valgt periode.</small></p></div>
+<div class="box"><h3>Ved neste åpning</h3><p>Ingen ventende ordrer.</p></div>
+<div class="box"><h3>Beholdning</h3><p>Begge porteføljene står i kontanter.</p></div>
+<div class="box"><h3>Kjøp og salg</h3><p>Ingen handler gjennomført ennå.</p></div>
+<footer>Simulerte handler med fiktive penger. Verdiene inkluderer modellerte kostnader og opptjent utbytte. Største fall måles fra tidligere topp. Oppdateres etter bokføring på børsdager.</footer></main>
+<script>
+const buttons=document.querySelectorAll('button');
+buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('section').forEach((s,j)=>s.style.display=i===j?'block':'none')})
+</script></html>
