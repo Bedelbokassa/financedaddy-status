@@ -9,9 +9,31 @@ p,small{color:#536579}p{margin:8px 0 0}article,.box{border:1px solid #e1e6eb;bor
 .dark{background:#101c30;color:white;border:none}.dark p,.dark small{color:#bdcde1}nav{justify-content:start;margin:15px 0;gap:5px}button{background:#20334c;border:0;color:#d8e5f7;border-radius:20px;padding:8px 14px;cursor:pointer}button[aria-pressed=true]{background:#52e2bc;color:#10243a}
 section:not(:first-of-type){display:none}.empty{text-align:center;padding:34px 0;border-block:1px solid #32435a}svg{width:100%}.returns b{flex:1;text-align:center} .scroll{overflow-x:auto}table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:10px 9px 10px 0;border-bottom:1px solid #e8ecf0}th{font-weight:500;color:#536579}footer{margin-top:22px;color:#536579;font-size:13px}
 @media(max-width:540px){main{padding:18px 10px}article,.box{padding:13px;border-radius:13px}.grid{gap:6px}article{font-size:12px}dl{font-size:11px;grid-template-columns:1fr 1fr;gap:6px 2px}dd{white-space:nowrap}body{font-size:13px}button{font-size:12px;padding:7px 10px}.returns{font-size:11px;gap:1px}td,th{font-size:12px}}
+
+[hidden]{display:none!important}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:4px;background:#e3e9ef;border-radius:14px;gap:2px}
+.tabs button{background:none;color:#435870;border-radius:10px;font-weight:650;padding:11px 2px;font-size:14px}
+.tabs button[aria-pressed=true]{background:white;color:#006957;box-shadow:0 1px 4px #20334c18}
+header{padding-bottom:12px}.grid{align-items:stretch}
+.metric{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid #e8ecf0}
+.metric p{margin:2px 0 0}.metric:last-child{border:0}
+dl{grid-template-columns:auto 1fr}dd{font-weight:600}small{font-size:13px}
+h1{font-size:32px}h2{margin-top:10px}.dark p{font-size:13px}
+article{font-variant-numeric:tabular-nums}.returns{flex-wrap:wrap}
+.eyebrow{color:#456175;font-size:13px;margin:12px 0}
+.box p{line-height:1.75}.warn{color:#994300}
+@media(max-width:600px){.tabs button{font-size:12px}main{padding:16px 12px}h1{font-size:27px;margin-top:22px}
+article{padding:12px 10px}dl{display:block;font-size:13px}
+dt{font-size:11px}dd{text-align:left;margin-bottom:6px}
+.returns{font-size:12px;gap:8px}.returns b{min-width:40%}nav button{padding:8px 9px}
+.box{padding:15px}h3{font-size:19px}.tabs{grid-template-columns:1fr 1fr 1fr 1.3fr}}
+@media(max-width:360px){.tabs button{font-size:11px}.box{padding:11px}nav button{padding:7px 6px}}
 </style>
 <main><header>FinanceDaddy <mark>Papirhandel</mark></header>
-<h1>Porteføljene</h1><small>2026-12-23 · Alle beløp i NOK</small>
+<div class="eyebrow">Bokført · 2026-12-23 · Saxo-modell</div>
+<nav class="tabs" aria-label="Hovedmeny"><button aria-pressed="true">Oversikt</button><button>Handler</button><button>Analyse</button><button>Om forsøket</button></nav>
+<div class="page">
+<h1>Porteføljene</h1><small>Netto fra start · Norske kroner</small>
 <div class="grid"><article><strong>● &nbsp;FD-2</strong><h2>10 000 <small>kr</small></h2>
         <b>+0,00 %</b> fra start
         <dl><dt>Resultat</dt><dd>+0,00 kr</dd><dt>Mot OSEBX</dt><dd>Venter på indeks</dd><dt>Siste dag</dt><dd>+0,00 %</dd><dt>Største fall</dt><dd>0,0 %</dd>
@@ -21,15 +43,34 @@ section:not(:first-of-type){display:none}.empty{text-align:center;padding:34px 0
         <dl><dt>Resultat</dt><dd>+0,00 kr</dd><dt>Mot OSEBX</dt><dd>Venter på indeks</dd><dt>Siste dag</dt><dd>+0,00 %</dd><dt>Største fall</dt><dd>0,0 %</dd>
         <dt>Investert</dt><dd>0,0 %</dd><dt>Handler</dt><dd>0</dd>
         <dt>Kostnader</dt><dd>0,00 kr</dd><dt>Kontanter</dt><dd>5 000 kr</dd></dl></article></div>
+<p><small>Mot OSEBX · venter på to felles datoer. Forskjellen vises i prosentpoeng (pp).</small></p>
 <div class="box dark"><h3>Utvikling mot markedet</h3>
-<nav><button aria-pressed="true">Fra start</button><button>1 uke</button><button>30 dager</button><button>90 dager</button></nav>
+<nav aria-label="Grafperiode"><button aria-pressed="true">Fra start</button><button>1 uke</button><button>30 dager</button><button>90 dager</button></nav>
 <section><small>22.12.26 – 23.12.26</small><svg viewBox="0 0 600 230" role="img" aria-label="Prosentvis utvikling"><text x="0" y="23" font-size="17" fill="#bdcde1">0,1%</text><path d="M80 18H592" stroke="#33435b"/><text x="0" y="72" font-size="17" fill="#bdcde1">0,1%</text><path d="M80 67H592" stroke="#33435b"/><text x="0" y="121" font-size="17" fill="#bdcde1">0,0%</text><path d="M80 116H592" stroke="#33435b"/><text x="0" y="170" font-size="17" fill="#bdcde1">-0,1%</text><path d="M80 165H592" stroke="#33435b"/><text x="0" y="219" font-size="17" fill="#bdcde1">-0,1%</text><path d="M80 214H592" stroke="#33435b"/><polyline points="80.0,116.0 592.0,116.0" stroke="#52e2bc" stroke-width="6" fill="none"/><polyline points="80.0,116.0 592.0,116.0" stroke="#86b6ff" stroke-width="5" fill="none"/></svg><div class="returns"><b style="color:#52e2bc">FD-2<br>+0,00 %</b><b style="color:#86b6ff">FD-1<br>+0,00 %</b></div><p>OSEBX venter på to felles datoer.</p><p>KLP N venter på to felles datoer.</p></section><section><small>22.12.26 – 23.12.26</small><svg viewBox="0 0 600 230" role="img" aria-label="Prosentvis utvikling"><text x="0" y="23" font-size="17" fill="#bdcde1">0,1%</text><path d="M80 18H592" stroke="#33435b"/><text x="0" y="72" font-size="17" fill="#bdcde1">0,1%</text><path d="M80 67H592" stroke="#33435b"/><text x="0" y="121" font-size="17" fill="#bdcde1">0,0%</text><path d="M80 116H592" stroke="#33435b"/><text x="0" y="170" font-size="17" fill="#bdcde1">-0,1%</text><path d="M80 165H592" stroke="#33435b"/><text x="0" y="219" font-size="17" fill="#bdcde1">-0,1%</text><path d="M80 214H592" stroke="#33435b"/><polyline points="80.0,116.0 592.0,116.0" stroke="#52e2bc" stroke-width="6" fill="none"/><polyline points="80.0,116.0 592.0,116.0" stroke="#86b6ff" stroke-width="5" fill="none"/></svg><div class="returns"><b style="color:#52e2bc">FD-2<br>+0,00 %</b><b style="color:#86b6ff">FD-1<br>+0,00 %</b></div><p>OSEBX venter på to felles datoer.</p><p>KLP N venter på to felles datoer.</p></section><section><small>22.12.26 – 23.12.26</small><svg viewBox="0 0 600 230" role="img" aria-label="Prosentvis utvikling"><text x="0" y="23" font-size="17" fill="#bdcde1">0,1%</text><path d="M80 18H592" stroke="#33435b"/><text x="0" y="72" font-size="17" fill="#bdcde1">0,1%</text><path d="M80 67H592" stroke="#33435b"/><text x="0" y="121" font-size="17" fill="#bdcde1">0,0%</text><path d="M80 116H592" stroke="#33435b"/><text x="0" y="170" font-size="17" fill="#bdcde1">-0,1%</text><path d="M80 165H592" stroke="#33435b"/><text x="0" y="219" font-size="17" fill="#bdcde1">-0,1%</text><path d="M80 214H592" stroke="#33435b"/><polyline points="80.0,116.0 592.0,116.0" stroke="#52e2bc" stroke-width="6" fill="none"/><polyline points="80.0,116.0 592.0,116.0" stroke="#86b6ff" stroke-width="5" fill="none"/></svg><div class="returns"><b style="color:#52e2bc">FD-2<br>+0,00 %</b><b style="color:#86b6ff">FD-1<br>+0,00 %</b></div><p>OSEBX venter på to felles datoer.</p><p>KLP N venter på to felles datoer.</p></section><section><small>22.12.26 – 23.12.26</small><svg viewBox="0 0 600 230" role="img" aria-label="Prosentvis utvikling"><text x="0" y="23" font-size="17" fill="#bdcde1">0,1%</text><path d="M80 18H592" stroke="#33435b"/><text x="0" y="72" font-size="17" fill="#bdcde1">0,1%</text><path d="M80 67H592" stroke="#33435b"/><text x="0" y="121" font-size="17" fill="#bdcde1">0,0%</text><path d="M80 116H592" stroke="#33435b"/><text x="0" y="170" font-size="17" fill="#bdcde1">-0,1%</text><path d="M80 165H592" stroke="#33435b"/><text x="0" y="219" font-size="17" fill="#bdcde1">-0,1%</text><path d="M80 214H592" stroke="#33435b"/><polyline points="80.0,116.0 592.0,116.0" stroke="#52e2bc" stroke-width="6" fill="none"/><polyline points="80.0,116.0 592.0,116.0" stroke="#86b6ff" stroke-width="5" fill="none"/></svg><div class="returns"><b style="color:#52e2bc">FD-2<br>+0,00 %</b><b style="color:#86b6ff">FD-1<br>+0,00 %</b></div><p>OSEBX venter på to felles datoer.</p><p>KLP N venter på to felles datoer.</p></section>
-<p><small>KLP AksjeVerden Indeks N og Oslo Børs (OSEBX) kan ligge etter. Grafen sammenligner avkastning fra første felles kursdato i valgt periode.</small></p></div>
-<div class="box"><h3>Ved neste åpning</h3><p>FD-2 · Kjøp OET<br>FD-2 · Kjøp CRNA<br>FD-2 · Kjøp OKEA<br>FD-2 · Kjøp ZAP<br>FD-1 · Kjøp OET<br>FD-1 · Kjøp CRNA</p></div>
+<p><small>Avkastning fra første felles dato i perioden. OSEBX og KLP AksjeVerden Indeks N kan ligge etter. KLP vises separat ved ulik dekning.</small></p></div></div>
+<div class="page" hidden><h1>Handler</h1>
+<div class="box"><h3>Ved neste åpning</h3><p>FD-2 · Kjøp OET<br>FD-2 · Kjøp CRNA<br>FD-2 · Kjøp OKEA<br>FD-2 · Kjøp ZAP<br>FD-1 · Kjøp OET<br>FD-1 · Kjøp CRNA</p><small>Planlagte ordre kan endres ved manglende markedsdata.</small></div>
 <div class="box"><h3>Beholdning</h3><p>Begge porteføljene står i kontanter.</p></div>
-<div class="box"><h3>Kjøp og salg</h3><p>Ingen handler gjennomført ennå.</p></div>
-<footer>Simulerte handler med fiktive penger. Verdiene inkluderer modellerte kostnader og opptjent utbytte. Største fall måles fra tidligere topp. Oppdateres etter bokføring på børsdager.</footer></main>
+<div class="box"><h3>Kjøp og salg</h3><p>Ingen handler gjennomført ennå.</p></div></div>
+<div class="page" hidden><h1>Analyse</h1>
+<div class="box dark"><h3>Ukens læring</h3><p>22.12.26 – 23.12.26<br><b>FD-2</b> · +0,00 kr · 0 handler · 0,00 kr kurtasje<br><b>FD-1</b> · +0,00 kr · 0 handler · 0,00 kr kurtasje<br>Venter på to felles OSEBX-datoer denne uken.<br>Ingen handler i hovedforsøket ennå. Aksjevalgene kan først vurderes etter kjøp.</p></div>
+<div class="box"><h3>11 analyser · FD-2</h3><p>Foreløpige observasjoner fra start. Alternative regler påvirker ingen ordre.</p><div class="metric"><strong>H01</strong><div><b>Handelsvolum</b><p>mangler 19 dager før første mulige signal</p></div></div><div class="metric"><strong>H02</strong><div><b>Etter salg av vinnere</b><p>Venter på 5 dager etter vinnersalg</p></div></div><div class="metric"><strong>H03</strong><div><b>Tidligere salg ved fall</b><p>Ingen ulike handler ennå</p></div></div><div class="metric"><strong>H04</strong><div><b>To aksjeplasser</b><p>Ingen ulike handler ennå</p></div></div><div class="metric"><strong>H05</strong><div><b>Kort momentum</b><p>Ingen ulike handler ennå</p></div></div><div class="metric"><strong>H06</strong><div><b>Markedsfilter</b><p>Ingen ulike handler ennå</p></div></div><div class="metric"><strong>H07</strong><div><b>Tilfeldige porteføljer</b><p>venter på første handel</p></div></div><div class="metric"><strong>H08</strong><div><b>Dobbel kurtasje</b><p>0,00 kr i ekstra kostnad ved samme antall</p></div></div><div class="metric"><strong>H09</strong><div><b>Markedsklima</b><p>opp/lav volatilitet 2 dager, snitt +0.00%</p></div></div><div class="metric"><strong>H10</strong><div><b>Selskapsmeldinger</b><p>SEC · 0/5 selskaper startet · 0 meldinger</p></div></div><div class="metric"><strong>H11</strong><div><b>Redusert risiko</b><p>dager med redusert vekt 0 · forskjell mot FD-2 +0.00 kr · største fall 0.00% mot 0.00% · før ekstra byttekostnader</p></div></div></div></div>
+<div class="page" hidden><h1>Om forsøket</h1>
+<div class="box"><h3>Tre måneder på Oslo Børs</h3><p>Fra 22. desember 2026 følger vi to fiktive porteføljer. FD-2 starter med 10 000 kr og inntil fire aksjer. FD-1 starter med 5 000 kr og inntil to aksjer.</p></div>
+<div class="box"><h3>Hvordan velges aksjene?</h3><p>Ved ukeslutt rangeres aksjene etter avkastning over seks og tolv måneder, med siste måned utelatt. Simulert handel skjer tidligst ved neste børsåpning. Vi sammenligner med OSEBX GR og KLP AksjeVerden Indeks N.</p></div>
+<div class="box"><h3>Saxo-modellen</h3><p>Vi regner med 0,08 % kurtasje, minst 10 kr per ordre, 0,10 % ugunstig prisavvik per handel og 0,12 % årlig depotkostnad på aksjene. Dette er faste forsøksforutsetninger. Alle kostnader og opptjent utbytte er med i nettoverdien.</p></div>
+<div class="box"><h3>Hva viser tallene?</h3><p>Største fall måles fra tidligere topp. Investert andel er markedsverdien av aksjene delt på nettoverdien. Kort historikk og ufullstendige utbyttedata begrenser konklusjonene.</p></div></div>
+<footer>Simulerte handler med fiktive penger. Oppdateres etter bokføring på børsdager.</footer></main>
 <script>
-const buttons=document.querySelectorAll('button');
-buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('section').forEach((s,j)=>s.style.display=i===j?'block':'none')})
+function switcher(selector,panels){
+ const buttons=document.querySelectorAll(selector);
+ buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ document.querySelectorAll(panels).forEach((p,j)=>p.style.display=i===j?'block':'none');
+ document.querySelectorAll(panels).forEach((p,j)=>p.hidden=i!==j);
+ });
+}
+switcher('.tabs button','.page');
+switcher('.dark nav button','section');
+if(!document.querySelector('.eyebrow').textContent.startsWith('Bokført'))document.querySelector('.eyebrow').classList.add('warn');
 </script></html>
