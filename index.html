@@ -36,6 +36,11 @@ dt{font-size:11px}dd{text-align:left;margin-bottom:6px}
 <nav class="tabs" aria-label="Hovedmeny"><button aria-pressed="true">Oversikt</button><button>Handler</button><button>Analyse</button><button>Om forsøket</button></nav>
 <div class="page">
 <h1>Porteføljene</h1><small>Netto fra start · Norske kroner</small>
+<div class="box" id="learning" style="border-left:4px solid #007662">
+<strong>FD-L1 · Adaptiv papirportefølje</strong>
+<p>Venter på første godkjente bokføring etter aktivering.</p>
+<button type="button" id="learnMore" style="margin-top:10px">Se læringsreglene →</button>
+</div>
 <div class="box agenda">
     <strong>Neste børsdag etter bokføring</strong>
     <h3>Mandag 28. desember 2026</h3>
@@ -64,7 +69,7 @@ dt{font-size:11px}dd{text-align:left;margin-bottom:6px}
 <div class="box"><h3>Kjøp og salg</h3><p>Ingen handler gjennomført ennå.</p></div></div>
 <div class="page" hidden><h1>Analyse</h1>
 <div class="box dark"><h3>Ukens læring</h3><p>22.12.26 – 23.12.26<br><b>FD-2</b> · +0,00 kr · 0 handler · 0,00 kr kurtasje<br><b>FD-1</b> · +0,00 kr · 0 handler · 0,00 kr kurtasje<br>Venter på to felles OSEBX-datoer denne uken.<br>Ingen handler i hovedforsøket ennå. Aksjevalgene kan først vurderes etter kjøp.</p></div>
-<div class="box"><strong>FD-L1 · læringsforsøk</strong><h3>Adaptiv papirportefølje</h3>
+<div class="box" id="rules" tabindex="-1"><strong>FD-L1 · læringsforsøk</strong><h3>Adaptiv papirportefølje</h3>
 <p>Venter på første godkjente bokføring etter aktivering.</p><small>Ved ukeslutt kan modellen velge mellom vanlig momentum, kort momentum og markedsfilter. Den krever minst 20 dagsendringer, bedre resultat i begge halvperioder, minst ett prosentpoengs forsprang totalt og høyst like stort fall fra topp. FD-1 og FD-2 fortsetter uendret.</small></div>
 <div class="box"><h3>11 analyser · FD-2</h3><p>Foreløpige observasjoner fra start. Alternative regler påvirker ingen ordre.</p><div class="metric"><strong>H01</strong><div><b>Handelsvolum</b><p>mangler 19 dager før første mulige signal</p></div></div><div class="metric"><strong>H02</strong><div><b>Etter salg av vinnere</b><p>Venter på 5 dager etter vinnersalg</p></div></div><div class="metric"><strong>H03</strong><div><b>Tidligere salg ved fall</b><p>Ingen ulike handler ennå</p></div></div><div class="metric"><strong>H04</strong><div><b>To aksjeplasser</b><p>Ingen ulike handler ennå</p></div></div><div class="metric"><strong>H05</strong><div><b>Kort momentum</b><p>Ingen ulike handler ennå</p></div></div><div class="metric"><strong>H06</strong><div><b>Markedsfilter</b><p>Ingen ulike handler ennå</p></div></div><div class="metric"><strong>H07</strong><div><b>Tilfeldige porteføljer</b><p>venter på første handel</p></div></div><div class="metric"><strong>H08</strong><div><b>Dobbel kurtasje</b><p>0,00 kr i ekstra kostnad ved samme antall</p></div></div><div class="metric"><strong>H09</strong><div><b>Markedsklima</b><p>opp/lav volatilitet 2 dager, snitt +0.00%</p></div></div><div class="metric"><strong>H10</strong><div><b>Selskapsmeldinger</b><p>SEC · 0/5 selskaper startet · 0 meldinger</p></div></div><div class="metric"><strong>H11</strong><div><b>Redusert risiko</b><p>dager med redusert vekt 0 · forskjell mot FD-2 +0.00 kr · største fall 0.00% mot 0.00% · før ekstra byttekostnader</p></div></div></div></div>
 <div class="page" hidden><h1>Om forsøket</h1>
@@ -84,6 +89,11 @@ function switcher(selector,panels){
  });
 }
 switcher('.tabs button','.page');
+document.getElementById('learnMore').onclick=()=>{
+ document.querySelectorAll('.tabs button')[2].click();
+ document.getElementById('rules').focus();
+ document.getElementById('rules').scrollIntoView({block:'center'});
+};
 switcher('.dark nav button','section');
 if(!document.querySelector('.eyebrow').textContent.startsWith('Bokført'))document.querySelector('.eyebrow').classList.add('warn');
 const refresh=document.getElementById('refresh');
