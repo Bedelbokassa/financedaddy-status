@@ -41,6 +41,10 @@ dt{font-size:11px}dd{text-align:left;margin-bottom:6px}
 <p>Venter på første godkjente bokføring etter aktivering.</p>
 <button type="button" id="learnMore" style="margin-top:10px">Se læringsreglene →</button>
 </div>
+<div class="box" id="scaling" style="border-left:4px solid #275bd5">
+<strong>FD-L2 · Dynamisk antall selskaper</strong>
+<p>Venter på første felles bokføring. Starter med fire plasser.</p>
+<small>Én strategi velges ved forsøksslutt. Se reglene under Analyse.</small></div>
 <div class="box agenda">
     <strong>Neste børsdag etter bokføring</strong>
     <h3>Mandag 28. desember 2026</h3>
@@ -71,6 +75,10 @@ dt{font-size:11px}dd{text-align:left;margin-bottom:6px}
 <div class="box dark"><h3>Ukens læring</h3><p>22.12.26 – 23.12.26<br><b>FD-2</b> · +0,00 kr · 0 handler · 0,00 kr kurtasje<br><b>FD-1</b> · +0,00 kr · 0 handler · 0,00 kr kurtasje<br>Venter på to felles OSEBX-datoer denne uken.<br>Ingen handler i hovedforsøket ennå. Aksjevalgene kan først vurderes etter kjøp.</p></div>
 <div class="box" id="rules" tabindex="-1"><strong>FD-L1 · læringsforsøk</strong><h3>Adaptiv papirportefølje</h3>
 <p>Venter på første godkjente bokføring etter aktivering.</p><small>Ved ukeslutt kan modellen velge mellom vanlig momentum, kort momentum og markedsfilter. Den krever minst 20 dagsendringer, bedre resultat i begge halvperioder, minst ett prosentpoengs forsprang totalt og høyst like stort fall fra topp. FD-1 og FD-2 fortsetter uendret.</small></div>
+<div class="box"><strong>FD-L2 · én strategi videre</strong>
+<p>Venter på første felles bokføring. Starter med fire plasser.</p>
+<p>FD-L2 følger FD-L1s momentumvalg. Ved ukeslutt er målet fire plasser fra 10 000 kr, fem fra 25 000 kr, sju fra 50 000 kr og ti fra 100 000 kr. Under 7 500 kr reduseres målet til to. Etter en slik reduksjon kreves 10 000 kr for å gå opp til fire.</p>
+<p>Høyest nettoavkastning i prosent fra felles start avgjør. Ved likhet vinner lavest fall fra topp. Ved fortsatt likhet prioriteres FD-2, FD-1, FD-L1 og FD-L2 i den rekkefølgen. Valget gjelder videre testing med fiktive penger.</p></div>
 <div class="box"><h3>11 analyser · FD-2</h3><p>Foreløpige observasjoner fra start. Alternative regler påvirker ingen ordre.</p><div class="metric"><strong>H01</strong><div><b>Handelsvolum</b><p>mangler 19 dager før første mulige signal</p></div></div><div class="metric"><strong>H02</strong><div><b>Etter salg av vinnere</b><p>Venter på 5 dager etter vinnersalg</p></div></div><div class="metric"><strong>H03</strong><div><b>Tidligere salg ved fall</b><p>Ingen ulike handler ennå</p></div></div><div class="metric"><strong>H04</strong><div><b>To aksjeplasser</b><p>Ingen ulike handler ennå</p></div></div><div class="metric"><strong>H05</strong><div><b>Kort momentum</b><p>Ingen ulike handler ennå</p></div></div><div class="metric"><strong>H06</strong><div><b>Markedsfilter</b><p>Ingen ulike handler ennå</p></div></div><div class="metric"><strong>H07</strong><div><b>Tilfeldige porteføljer</b><p>venter på første handel</p></div></div><div class="metric"><strong>H08</strong><div><b>Dobbel kurtasje</b><p>0,00 kr i ekstra kostnad ved samme antall</p></div></div><div class="metric"><strong>H09</strong><div><b>Markedsklima</b><p>opp/lav volatilitet 2 dager, snitt +0.00%</p></div></div><div class="metric"><strong>H10</strong><div><b>Selskapsmeldinger</b><p>SEC · 0/5 selskaper startet · 0 meldinger</p></div></div><div class="metric"><strong>H11</strong><div><b>Redusert risiko</b><p>dager med redusert vekt 0 · forskjell mot FD-2 +0.00 kr · største fall 0.00% mot 0.00% · før ekstra byttekostnader</p></div></div></div></div>
 <div class="page" hidden><h1>Om forsøket</h1>
 <div class="box"><h3>Tre måneder på Oslo Børs</h3><p>Fra 22. desember 2026 følger vi to fiktive porteføljer. FD-2 starter med 10 000 kr og inntil fire aksjer. FD-1 starter med 5 000 kr og inntil to aksjer.</p></div>
@@ -83,7 +91,7 @@ dt{font-size:11px}dd{text-align:left;margin-bottom:6px}
 <tr><td>50 000 kr</td><td>25 000 kr</td><td>25 000 kr</td></tr></table>
 <p>Ved 30 000 kr settes startbeløpet til side. Ved 50 000 kr økes reserven med 15 000 kr hvis første trinn er gjennomført. Reserven brukes ikke til nye kjøp.</p>
 <p><b>Blir det flere aksjer?</b> FD-1 har inntil to selskaper, FD-2 og FD-L1 inntil fire. Kursoppgang alene endrer verken antall selskaper eller antall aksjer. Ved nye kjøp deles ledige penger på ledige plasser.</p>
-<p>Med fire ledige plasser gir 20 000 kr i aktiv kapital 5 000 kr per plass. Ved 25 000 kr blir det 6 250 kr. En separat test kan sammenligne fire og fem selskaper ved 25 000 kr aktiv kapital.</p>
+<p>Med fire ledige plasser gir 20 000 kr i aktiv kapital 5 000 kr per plass. Ved 25 000 kr blir det 6 250 kr. FD-L2 tester fem plasser fra 25 000 kr uten uttak.</p>
 <small>Eksempler før salgsutgifter og kursendringer. Ingen uttak er aktivert i forsøket.</small></div>
 <div class="box" id="videre"><h3>Hva hvis resultatene blir gode?</h3>
 <p><b>Etter tre måneder</b> vurderer vi om FD-2 har tjent penger etter kostnader, slått OSEBX GR og hatt høyst like stort fall fra topp på felles datoer.</p>
