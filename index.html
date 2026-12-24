@@ -29,8 +29,9 @@ dt{font-size:11px}dd{text-align:left;margin-bottom:6px}
 .box{padding:15px}h3{font-size:19px}.tabs{grid-template-columns:1fr 1fr 1fr 1.3fr}}
 @media(max-width:360px){.tabs button{font-size:11px}.box{padding:11px}nav button{padding:7px 6px}}
 </style>
-<main><header>FinanceDaddy <mark>Papirhandel</mark></header>
+<main><header>FinanceDaddy <mark>Papirhandel</mark></header><div style="float:right;margin:6px 0 6px 8px"><button id="refresh">Oppdater</button></div>
 <div class="eyebrow">Bokført · 2026-12-23 · Saxo-modell</div>
+<small id="checked" role="status" style="display:block;clear:both"></small>
 <nav class="tabs" aria-label="Hovedmeny"><button aria-pressed="true">Oversikt</button><button>Handler</button><button>Analyse</button><button>Om forsøket</button></nav>
 <div class="page">
 <h1>Porteføljene</h1><small>Netto fra start · Norske kroner</small>
@@ -62,6 +63,7 @@ dt{font-size:11px}dd{text-align:left;margin-bottom:6px}
 <div class="box"><h3>Hva viser tallene?</h3><p>Største fall måles fra tidligere topp. Investert andel er markedsverdien av aksjene delt på nettoverdien. Kort historikk og ufullstendige utbyttedata begrenser konklusjonene.</p></div></div>
 <footer>Simulerte handler med fiktive penger. Oppdateres etter bokføring på børsdager.</footer></main>
 <script>
+const original=document.querySelector('main').outerHTML;
 function switcher(selector,panels){
  const buttons=document.querySelectorAll(selector);
  buttons.forEach((b,i)=>b.onclick=()=>{
@@ -73,4 +75,42 @@ function switcher(selector,panels){
 switcher('.tabs button','.page');
 switcher('.dark nav button','section');
 if(!document.querySelector('.eyebrow').textContent.startsWith('Bokført'))document.querySelector('.eyebrow').classList.add('warn');
+const refresh=document.getElementById('refresh');
+const checked=document.getElementById('checked');
+const selected=selector=>Array.from(document.querySelectorAll(selector)).findIndex(b=>b.getAttribute('aria-pressed')==='true');
+const params=new URLSearchParams(location.search);
+for(const [name,selector] of [['tab','.tabs button'],['span','.dark nav button']]){
+ if(params.has(name))document.querySelectorAll(selector)[Number(params.get(name))]?.click();
+}
+async function checkUpdate(){
+ if(refresh.disabled||document.hidden)return;
+ refresh.disabled=true;
+ checked.textContent='Ser etter oppdateringer …';
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),12000);
+ try{
+  const url=new URL(location.pathname,location.origin);
+  url.searchParams.set('v',Date.now());
+  url.searchParams.set('tab',selected('.tabs button'));
+  url.searchParams.set('span',selected('.dark nav button'));
+  const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw Error();
+  const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+  if(!doc.querySelector('main .tabs')||!doc.querySelector('#refresh'))throw Error();
+  if(doc.querySelector('main').outerHTML!==original){
+   location.replace(url.href);
+   return;
+  }
+  checked.textContent='Sjekket kl. '+new Date().toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'});
+ }catch{
+  checked.textContent='Kunne ikke oppdatere. Viser sist lastede tall.';
+ }finally{
+  clearTimeout(timeout);
+  refresh.disabled=false;
+ }
+}
+refresh.onclick=checkUpdate;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+window.addEventListener('pageshow',e=>{if(e.persisted)checkUpdate()});
+setInterval(checkUpdate,300000);
 </script></html>
