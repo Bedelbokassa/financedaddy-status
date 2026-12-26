@@ -143,10 +143,12 @@ Venter på første felles bokføring etter 23. desember.
 <p><b>H14 · Markedsbredde</b> · Når under halvparten ligger på eller over 200-dagerssnittet to uker på rad, fjernes én plass per uke. To sterke uker starter opptrappingen.</p>
 <p><b>H15 · Vent én uke</b> · Selg først etter to ukentlige salgssignaler på rad.</p>
 <small>Signal etter slutt, simulert handel tidligst ved neste åpning. Prisgap kan gi større tap. Resultatene gjelder fremoversimuleringen.</small></div>
-<div class="box" id="dekning"><strong>Markedsdekning · 24. desember 2026</strong>
+<div class="box" id="dekning"><strong>Markedsdekning · 64 i forsøket · bredere søk på Oslo Børs</strong>
+<p>116 instrumenter utenfor listen med minst én gyldig dag. Venter på 20 børsdager. Eksempler · VEND 2/20 dager · SMOP 2/20 dager · CMBTO 2/20 dager</p>
+<small>Vi sjekker alle NOK-instrumenter i XOSL-filen med handel og sluttauksjon uten korreksjoner. Instrumenttype må bekreftes. Vi teller gyldige observasjoner blant de siste 20 bokførte børsdagene. Etter 20 måles median daglig omsetning. Listen påvirker ingen ordre.</small>
 <h3>Hvor bredt ser vi?</h3>
-<p>Alle fire porteføljer bruker samme 64 aksjer. Av åtte ekstra tickere i historikkilden hadde seks kurser for alle 250 børsdagene. Fem hadde også positivt volum hver dag.</p>
-<p><b>Utenfor utvalget</b> · HUNT, VEND, CMBTO, SMOP og BORR er aktuelle for videre datakontroll. Identitet, selskapshendelser og datadekning må avklares før eventuell bruk.</p>
+<p>De 64 kommer fra en tidligere historisk test. Vi kontrollerte identiteten mot Euronext-handler og OpenFIGI på Oslo Børs (XOSL) 22.12.2026. Listen er fryst for å sammenligne fire porteføljer på samme grunnlag. Den er ingen rangering av de 64 mest omsatte.</p><p>Innenfor listen kreves minst 1 mill. kr i median daglig omsetning over 20 børsdager før rangering etter momentum.</p><p> Av åtte ekstra tickere i historikkilden hadde seks kurser for alle 250 børsdagene. Fem hadde også positivt volum hver dag.</p>
+<p>HUNT og BORR venter på avklaring av instrument og datakilde. Reddit-omtale brukes ikke som kjøpssignal.</p>
 <p><b>Regnskap</b> · For fire av fem undersøkte selskaper fant vi både årsresultat og kontantstrøm fra drift for 2025 i SEC-data.</p>
 <p><b>Makro</b> · I historikkprøven varierte samvariasjonen med Brent fra +0,06 for det likevektede utvalget til +0,57 for Equinor. For utvalget var den −0,25 mot USD/NOK. Bare to renteendringer ga for lite grunnlag.</p>
 <small>Engangsanalyse. Makroperioden er 19.12.2025–21.12.2026. Samvariasjon samme dag gir ingen prognose. Kilder er blant annet Norges Bank, U.S. EIA og SEC. Ingen endring i handelen.</small></div>
@@ -238,3 +240,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdat
 window.addEventListener('pageshow',e=>{if(e.persisted)checkUpdate()});
 setInterval(checkUpdate,300000);
 </script></html>
+
