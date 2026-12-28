@@ -84,11 +84,23 @@ footer{margin-top:24px}.reading{max-width:800px;margin:auto}
  .metric{gap:10px}td,th{font-size:12px}small,footer,.caption{font-size:12px}
 }
 @media(max-width:370px){mark{display:none}.tabs button{font-size:11px}.dark button{font-size:11px}.box{padding:12px}article{padding:12px 9px}}
+.sim-head{background:var(--ink);color:white;border:0}
+.sim-head small{color:#cedced}.sim-head h3{margin-top:12px;font-size:24px}
+.sim-head b{color:#ffdfa5;background:#493c31;padding:4px 10px;border-radius:20px;font-size:13px}
+.sim-head p{max-width:65ch}.sim-head .row{flex-wrap:wrap}
+#saxo ol{list-style:none;margin:16px 0 0;padding:0}
+#saxo li{padding:10px 0 10px 24px;position:relative;border-top:1px solid var(--line)}
+#saxo li:before{content:'';position:absolute;left:1px;top:18px;width:9px;height:9px;border-radius:50%;background:#b2c3cf}
+#saxo li.done:before{background:var(--jade)}#saxo li.wait:before{background:#d98223}
+#saxo li small{display:block}#saxo .pair{align-items:start}
+main:has(#saxo:not([hidden])) .status,main:has(#saxo:not([hidden])) footer{display:none}
+@media(max-width:620px){.tabs button{min-width:0;line-height:1.15}.tabs button:nth-child(4){flex:1.25}}
 </style>
 <main>
 <header>
 <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#10263d"/><path d="M8 26V10h19M8 18h11" fill="none" stroke="#6de5c5" stroke-width="4"/><path d="M16 26h5l7-8" fill="none" stroke="#fff" stroke-width="3"/></svg>FinanceDaddy<mark>Papirhandel</mark></div>
-<nav class="tabs" aria-label="Hovedmeny"><button aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</button><button aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>Handler</button><button aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16v-5M12 16V4M19 16V8"/></svg>Analyse</button><button aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 0-18 9 9 0 1 1 0 18M12 11v5M12 7v.5"/></svg>Om forsøket</button></nav>
+<nav class="tabs" aria-label="Hovedmeny"><button aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</button><button aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>Handler</button><button aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16v-5M12 16V4M19 16V8"/></svg>Analyse</button><button aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 0-18 9 9 0 1 1 0 18M12 11v5M12 7v.5"/></svg>Om forsøket</button>
+<button aria-pressed="false" aria-controls="saxo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h16l-4-4M21 17H5l4 4M19 7l-4 4M5 17l4-4"/></svg>Saxo</button></nav>
 <button id="refresh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>Oppdater</button>
 </header>
 <div class="status"><span class="eyebrow" data-next-due="2026-12-29" data-asof="2026-12-28">Bokført · 2026-12-28 · Saxo-modell</span><span id="checked" role="status"></span></div>
@@ -296,6 +308,27 @@ footer{margin-top:24px}.reading{max-width:800px;margin:auto}
 <p>Vinnerens nettoavkastning må være høyere enn både KLP AksjeVerden Indeks N og OSEBX GR på samme start- og sluttdato. Ved forsinkede referanser venter vi på tallene.</p>
 <p>Tre måneder gir begrenset grunnlag for å vurdere varig meravkastning. Risiko og kostnader gjennomgås før en eventuell separat beslutning om ekte penger. Ingen automatisk overgang.</p></div>
 <div class="box"><h3>Hva viser tallene?</h3><p>Største fall måles fra tidligere topp. Investert andel er markedsverdien av aksjene delt på nettoverdien. Kort historikk og ufullstendige utbyttedata begrenser konklusjonene.</p></div></div>
+<div class="page" id="saxo" hidden>
+<h1>Saxo DEMO</h1>
+<div class="box sim-head">
+<div class="row"><b>Handel sperret</b><small>Kontrollert 28.12.2026</small></div>
+<h3>FD-2 i et eget demoforsøk</h3>
+<p>Tilkoblingen fungerer. Vi mangler en bekreftet aksjekurs ved børsåpning og en avstemt startportefølje. Ingen demoordre er sendt per kontrolldatoen.</p>
+</div>
+<div class="pair">
+<div class="box"><h3>Fra signal til handel</h3>
+<ol><li class="done"><strong>Tilkobling bekreftet</strong><small>Innlogging, kontokontroll og fornyelse fungerte.</small></li>
+<li class="wait"><b>Venter på startkontroll</b><small>Kontanter, valuta, beholdning og instrumenter må stemme før første ordre.</small></li>
+<li><b>Første felles børsåpning</b><small>Samme kjøp og salg som FD-2. Gamle handler tas ikke igjen.</small></li>
+<li><b>Avstemming over flere dager</b><small>Vi sammenligner utførelser og kostnader og tester omstart og rebalansering.</small></li></ol></div>
+<div class="box"><h3>Signal fra papirforsøket</h3>
+<p>Ingen ventende papirordrer per 28.12.2026.</p>
+<p>Signalvindu 30.12.2026 etter stenging. Tilhørende åpning 04.01.2027 kl. 09.00 Oslo.</p>
+<p><small>Datoene følger papirjournalen. Ingen automatisk ordre er planlagt.</small></p></div>
+</div>
+<div class="box"><h3>Hva måler vi?</h3><p>Kan vi følge FD-2 hos Saxo med virtuelle penger? Vi måler avvik i tidspunkt, antall aksjer, kurs og kostnader. Avkastning sammenlignes i prosent på felles datoer.</p>
+<p><small>Driftsstatus oppdateres ved kontroll. Saldo, ordre og kontodetaljer holdes privat på eierens PC.</small></p></div>
+</div>
 <footer>Simulerte handler med fiktive penger. Oppdateres etter bokføring på børsdager.</footer></main>
 <script>
 const original=document.querySelector('main').outerHTML;
