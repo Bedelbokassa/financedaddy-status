@@ -91,7 +91,7 @@ footer{margin-top:24px}.reading{max-width:800px;margin:auto}
 <nav class="tabs" aria-label="Hovedmeny"><button aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</button><button aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>Handler</button><button aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16v-5M12 16V4M19 16V8"/></svg>Analyse</button><button aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 0-18 9 9 0 1 1 0 18M12 11v5M12 7v.5"/></svg>Om forsøket</button></nav>
 <button id="refresh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>Oppdater</button>
 </header>
-<div class="status"><span class="eyebrow">Mangler bokføring · viser lagrede tall · 2026-12-23 · Saxo-modell</span><span id="checked" role="status"></span></div>
+<div class="status"><span class="eyebrow" data-next-due="2026-12-28" data-asof="2026-12-23">Mangler bokføring · viser lagrede tall · 2026-12-23 · Saxo-modell</span><span id="checked" role="status"></span></div>
 <div class="page">
 <div class="row"><h1>Porteføljer</h1><small>Netto · NOK</small></div>
 <div class="grid"><article><strong>● &nbsp;FD-2</strong><h2>10 000 <small>kr</small></h2>
@@ -326,7 +326,21 @@ document.getElementById('learnMore').onclick=()=>{
  document.getElementById('rules').scrollIntoView({block:'center'});
 };
 switcher('.dark nav button','section');
-if(!document.querySelector('.eyebrow').textContent.startsWith('Bokført'))document.querySelector('.eyebrow').classList.add('warn');
+const eyebrow=document.querySelector('.eyebrow');
+function updateStaleness(){
+ if(!eyebrow.textContent.startsWith('Bokført')){eyebrow.classList.add('warn');return}
+ if(!eyebrow.dataset.nextDue)return;
+ try{
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',
+   year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+  const today=parts.year+'-'+parts.month+'-'+parts.day;
+  if(today>eyebrow.dataset.nextDue||(today===eyebrow.dataset.nextDue&&Number(parts.hour)>=19)){
+   eyebrow.textContent='Mangler bokføring · viser lagrede tall · '+eyebrow.dataset.asof+' · Saxo-modell';
+   eyebrow.classList.add('warn');
+  }
+ }catch{}
+}
+updateStaleness();
 const refresh=document.getElementById('refresh');
 const checked=document.getElementById('checked');
 const selected=selector=>Array.from(document.querySelectorAll(selector)).findIndex(b=>b.getAttribute('aria-pressed')==='true');
@@ -335,6 +349,7 @@ for(const [name,selector] of [['tab','.tabs button'],['span','.dark nav button']
  if(params.has(name))document.querySelectorAll(selector)[Number(params.get(name))]?.click();
 }
 async function checkUpdate(){
+ updateStaleness();
  if(refresh.disabled||document.hidden)return;
  refresh.disabled=true;
  checked.textContent='Ser etter oppdateringer …';
