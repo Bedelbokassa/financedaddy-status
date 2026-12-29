@@ -103,7 +103,7 @@ main:has(#saxo:not([hidden])) .status,main:has(#saxo:not([hidden])) footer{displ
 <button aria-pressed="false" aria-controls="saxo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h16l-4-4M21 17H5l4 4M19 7l-4 4M5 17l4-4"/></svg>Saxo</button></nav>
 <button id="refresh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>Oppdater</button>
 </header>
-<div class="status"><span class="eyebrow" data-next-due="2026-12-29" data-asof="2026-12-28">Siste kjøring feilet · viser lagrede tall · 2026-12-28 · Saxo-modell</span><span id="checked" role="status"></span></div>
+<div class="status"><span class="eyebrow" data-next-due="2026-12-29" data-asof="2026-12-28">Siste kjøring feilet · viser lagrede tall · 2026-12-28 · ALPHA · Saxo-modell</span><span id="checked" role="status"></span></div>
 <div class="page">
 <div class="row"><h1>Porteføljer</h1><small>Netto · NOK</small></div>
 <div class="grid"><article><strong>● &nbsp;FD-2</strong><h2>9 905 <small>kr</small></h2>
@@ -328,7 +328,7 @@ main:has(#saxo:not([hidden])) .status,main:has(#saxo:not([hidden])) footer{displ
 <p><small>Datoene følger papirjournalen. Ingen automatisk ordre er planlagt.</small></p></div>
 </div>
 <div class="box"><h3>Hva måler vi?</h3><p>Kan vi følge FD-2 hos Saxo med virtuelle penger? Vi måler avvik i tidspunkt, antall aksjer, kurs og kostnader. Avkastning sammenlignes i prosent på felles datoer.</p>
-<p><small>Driftsstatus oppdateres ved kontroll. Saldo, ordre og kontodetaljer holdes privat på eierens PC.</small></p></div>
+<p><small>ALPHA · Driftsstatus oppdateres ved kontroll. Saldo, ordre og kontodetaljer holdes privat på eierens PC.</small></p></div>
 </div>
 <footer>Simulerte handler med fiktive penger. Oppdateres etter bokføring på børsdager.</footer></main>
 <script>
@@ -369,7 +369,7 @@ function updateStaleness(){
    year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
   const today=parts.year+'-'+parts.month+'-'+parts.day;
   if(today>eyebrow.dataset.nextDue||(today===eyebrow.dataset.nextDue&&Number(parts.hour)>=19)){
-   eyebrow.textContent='Mangler bokføring · viser lagrede tall · '+eyebrow.dataset.asof+' · Saxo-modell';
+   eyebrow.textContent='Mangler bokføring · viser lagrede tall · '+eyebrow.dataset.asof+' · ALPHA · Saxo-modell';
    eyebrow.classList.add('warn');
   }
  }catch{}
